@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SHCC | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="LOGO_JUDGE.png" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6266160023481714"
+     crossorigin="anonymous"></script>
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6266160023481714"
+     crossorigin="anonymous"></script>
+     <meta name="google-adsense-account" content="ca-pub-6266160023481714">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", Arial, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #000;
+        color: #fff;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #87ceeb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 4px solid white;
+        border-radius: 30%;
+      }
+
+      .logo:hover {
+        color: #f1f1f1;
+        transform: scale(1.05);
+      }
+
+      /* ===== NAVIGATION ===== */
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+        transition: color 0.3s;
+      }
+
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0%;
+        height: 2px;
+        background: #fff;
+        transition: width 0.3s;
+      }
+
+      nav ul li a:hover::after {
+        width: 100%;
+      }
+
+      nav ul li a:hover {
+        color: #000;
+      }
+
+      /* ===== ACTIVE LINK ===== */
+      nav ul li a.active {
+        color: #000;
+        font-weight: 600;
+      }
+
+      /* ===== HAMBURGER MENU ===== */
+      .menu-toggle {
+        display: none;
+        font-size: 28px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        header {
+          padding: 10px 25px;
+        }
+
+        nav ul {
+          position: absolute;
+          top: 60px;
+          right: 0;
+          width: 100%;
+          background: #87ceeb;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+          padding: 20px 0;
+          display: none;
+        }
+
+        nav ul.active {
+          display: flex;
+          animation: fadeIn 0.3s ease-in;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+
+      /* ===== MAIN CONTENT ===== */
+      section {
+        min-height: 100vh;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #home {
+        background: url("photo-1672844780194-b2615b073374.avif") no-repeat center/cover;
+        text-align: center;
+      }
+
+      #home .content {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 1300px;
+      }
+
+      #home h1 {
+        font-size: 3.5em;
+        margin-bottom: 15px;
+      }
+
+      #home p {
+        font-size: 1.5em;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        justify-content: center;
+      }
+
+      .chip {
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: #0e131b;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+      }
+
+      .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        justify-content: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #87CEEB;
+        color: black;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn.ghost {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      /* ===== ABOUT US ===== */
+      #abouts {
+        background: linear-gradient(135deg, #617ae0, #fff, #d9e4f5, #a7bfe8, #617ae0, #fff);
+        color: #000;
+        width: 100%;
+      }
+
+      .abouts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+
+      .about {
+        background: #111111a0;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .pill {
+        display: inline-block;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        margin: 2px;
+      }
+
+      /* ===== PROJECTS ===== */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+
+      .project {
+        background: #111;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .project img {
+        max-width: 100%;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+
+      /* ===== CONTACT ===== */
+      #contact {
+        background: linear-gradient(135deg, #fff, #617ae0,  #a7bfe8 , #d9e4f5 , #617ae0, #fff);
+        color: #000;
+        width: 100%;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .contact form {
+        flex: 1;
+        min-width: 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .contact form input,
+      .contact form textarea {
+        background: #f0f0f0;
+        border: 1px solid #ccc;
+        color: #000;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .contact form textarea {
+        min-height: 120px;
+      }
+
+      .contact img {
+        flex: 1;
+        max-width: 400px;
+        border-radius: 12px;
+      }
+
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 768px) {
+        section {
+          padding: 80px 20px;
+        }
+
+        .contact {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">SHCC</div>
+      <i class="bx bx-menu menu-toggle" id="menu-toggle"></i>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#abouts">ABOUT US</a></li>
+          <li><a href="#projects">SERVICES</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+          <li><a href="#">REGISTER</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    
+
+    <main>
+      <!-- HOME -->
+      <section id="home">
+        <div class="content">
+          <p>Welcome to</p>
+          <h1>SENOAMADI <span class="accent">HEALTHCARE CENTER</span></h1>
+          <p>Wellness Begins Here, Because Every Life Matters!</p>
+          <div class="chips">
+            <span class="chip">Emergency & Critical Care Services</span>
+            <span class="chip">Pharmacy Services</span>
+            <span class="chip">Surgical Services</span>
+            <span class="chip">Community & Counseling Services</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#projects">Book Appointment</a>
+            <a class="btn ghost" href="#contact">Online Registrations</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT US -->
+      <section id="abouts">
+        <h2 style="text-align:center;margin-bottom:20px;">MISSION, VISION & VALUES</h2>
+        <div class="abouts">
+          <div class="about">
+            <h3>MISSION</h3>
+            <p>To provide compassionate, innovative, and 
+                holistic healthcare that enhances the 
+                physical, mental, and emotional well-being
+                of every individual we serve.</p>
+          </div>
+          <div class="about">
+            <h3>VISION</h3>
+            <p>To be a leading center of excellence in
+                 modern wellness and healthcare — where
+                  innovation, compassion, and quality
+                   care unite to create healthier communities
+                    and brighter lives.</p>
+          </div>
+          <div class="about">
+            <h3>VALUES</h3>
+            <div>
+              <span class="pill">Compassion</span>
+              <span class="pill">Integrity</span>
+              <span class="pill">Innovation</span>
+              <span class="pill">Excellence</span>
+              <span class="pill">Collaboration</span>
+              <span class="pill">Respect</span>
+              <span class="pill">Wellness</span>
+            </div>
+            </div>
+            </div>
+
+          <h2 style="text-align: center; margin-bottom: 20px; margin-top: 30px;" >GOALS & OBJECTIVES</h2>
+        <div class="abouts">
+          <div class="about">
+            <h3>GOALS</h3>
+            <div>
+              <span class="pill">1.Deliver patient-centered healthcare 
+                that focuses on healing and prevention.</span>
+              <span class="pill">2.Ensure access to affordable, high-quality 
+                medical and wellness services.</span>
+              <span class="pill">3.Foster continuous learning and development 
+                among healthcare professionals.</span>
+              <span class="pill">4.Integrate modern medical science with 
+                holistic wellness practices.</span>
+              <span class="pill">5.Build strong partnerships with the 
+                community to promote public health.</span>
+            </div>
+          </div>
+          <div class="about">
+            <h3>OBJECTIVES</h3>
+            <div>
+              <span class="pill">Provide 24/7 access to essential healthcare and emergency services.</span>
+              <span class="pill">Offer specialized wellness programs such as nutrition, fitness, and mental health support.</span>
+              <span class="pill">Introduce digital patient record systems for efficient service.</span>
+              <span class="pill">Conduct community outreach and free health screening campaigns.</span>
+              <span class="pill">Maintain patient satisfaction levels above 90% through quality care and feedback.</span>
+              <span class="pill">Train staff regularly on new medical technologies and safety protocols.</span>
+              <span class="pill">Promote preventive health education within the community.</span>
+            </div>
+            </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="projects">
+        <h2 style="text-align: center; margin-bottom: 20px">LifeLine Medical Team</h2>
+        <div class="projects">
+          <div class="project">
+            <img src="photo-1550831107-1553da8c8464.avif" alt="Doctor" />
+            <h3>Dr Makuya L.E</h3>
+            <div>
+              <span class="pill">Neurologist</span>
+              <span class="pill">Ophthalmologist</span>
+              <span class="pill">Oncologist</span>
+            </div>
+            <p>Practitioner of eyes, brain, nerves, and cancer care.</p>
+          </div>
+
+          <div class="project">
+            <img src="photo-1712215544003-af10130f8eb3.avif" alt="Doctor" />
+            <h3>Dr Van Wyk N.K</h3>
+            <div>
+              <span class="pill">Pathology</span>
+              <span class="pill">Pharmacy</span>
+              <span class="pill">Operating Theatres</span>
+            </div>
+            <p>Provides medications and oversees major surgeries in sterile environments.</p>
+          </div>
+
+          <div class="project">
+            <img src="photo-1651008376811-b90baee60c1f.avif" alt="Doctor" />
+            <h3>Dr Modibedi K.A</h3>
+            <div>
+              <span class="pill">Social Work</span>
+              <span class="pill">Mental Health</span>
+              <span class="pill">Public Outreach</span>
+            </div>
+            <p>Provides therapy, family support, and public health education programs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2 style="text-align:center;margin-bottom:20px;">Get In Touch</h2>
+        <div class="contact">
+          <form onsubmit="event.preventDefault(); alert('Thanks! We will respond soon.');">
+            <input type="text" placeholder="Your name" required />
+            <input type="email" placeholder="Email address" required />
+            <textarea placeholder="Message" required></textarea>
+            <button class="btn" type="submit">Send Message</button>
+            <div class="social-links">
+              <a href="https://wa.me/+27721448175" target="_blank" class="btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+              <a href="mailto:baloyijudge@gmail.com" class="btn email"><i class="fas fa-envelope"></i> Email</a>
+              <a href="https://www.tiktok.com/@instigatoral_prodidy" target="_blank" class="btn tiktok"><i class="fab fa-tiktok"></i> TikTok</a>
+            </div>
+          </form>
+          <img src="photo-1620353908987-b998d7f53f87.avif" alt="Contact" />
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll("nav ul li a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          if (pageYOffset >= sectionTop - 150) current = section.getAttribute("id");
+        });
+        navLinks.forEach((a) => {
+          a.classList.remove("active");
+          if (a.getAttribute("href").includes(current)) a.classList.add("active");
+        });
+      });
+
+      // Toggle menu
+      const menuToggle = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        menuToggle.classList.toggle("bx-x");
+      });
+    </script>
+  </body>
+</html>
+
