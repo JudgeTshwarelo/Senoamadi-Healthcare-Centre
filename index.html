@@ -103,6 +103,10 @@
       /* ===== HAMBURGER MENU ===== */
       .menu-toggle {
         display: none;
+        border: 0;
+        background: transparent;
+        min-width: 44px;
+        min-height: 44px;
         font-size: 28px;
         color: #fff;
         cursor: pointer;
@@ -339,7 +343,10 @@
   <body>
     <header>
       <div class="logo">SHCC</div>
-      <i class="bx bx-menu menu-toggle" id="menu-toggle"></i>
+      <button type="button" class="menu-toggle" id="menu-toggle"
+        aria-label="Navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <i class="bx bx-menu" aria-hidden="true"></i>
+      </button>
       <nav>
         <ul id="nav-links">
           <li><a href="#home">HOME</a></li>
@@ -518,9 +525,21 @@
       const menuToggle = document.getElementById("menu-toggle");
       const navMenu = document.getElementById("nav-links");
 
+      function setMenuOpen(open) {
+        navMenu.classList.toggle("active", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.querySelector("i").className = open ? "bx bx-x" : "bx bx-menu";
+      }
+
       menuToggle.addEventListener("click", () => {
-        navMenu.classList.toggle("active");
-        menuToggle.classList.toggle("bx-x");
+        setMenuOpen(!navMenu.classList.contains("active"));
+      });
+      navLinks.forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navMenu.classList.contains("active")) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
       });
     </script>
   </body>
